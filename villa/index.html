@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
   <meta name="theme-color" content="#173D30">
   <title>January 2027 Cleaning Schedule | Villa Ops</title>
-  <meta name="description" content="Monthly cleaning schedule for January 2027. All properties. Updated Dec 18, 2026 at 5:11 PM.">
+  <meta name="description" content="Monthly cleaning schedule for January 2027. All properties. Updated Dec 18, 2026 at 5:12 PM.">
   <style>
     :root {
       --forest: #173D30;
@@ -19,11 +21,11 @@
       --line: #E7E2D6;
       --weekend: #7AD97F;
       --weekend-soft: #EDF8EE;
-      --cottage-bg: #E3F0FF;
-      --cottage-ink: #175A9E;
-      --villa-bg: #FFE8E2;
-      --villa-ink: #AD422D;
-      --fairbanks-bg: #2473C9;
+      --cottage-bg: #DDF2FF;
+      --cottage-ink: #075985;
+      --villa-bg: #FFE1D6;
+      --villa-ink: #A13A20;
+      --fairbanks-bg: #1D4ED8;
       --fairbanks-ink: #FFFFFF;
       --extra-bg: #EFE8D8;
       --extra-ink: #66542F;
@@ -35,7 +37,7 @@
       --note-line: #F0D99A;
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -113,6 +115,11 @@
     .legend { display: flex; flex-wrap: wrap; gap: 7px; font-size: 11px; color: var(--muted); }
     .legend span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; background: #F7F4EC; }
     .legend b { color: var(--ink); }
+    .legend-prop { font-weight: 650; color: var(--ink); }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; }
+    .swatch-cottage { background: #0EA5E9; }
+    .swatch-villa { background: #F97362; }
+    .swatch-fairbanks { background: #1D4ED8; }
     .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
     .weekday {
       padding: 3px 2px 5px; text-align: center; font-size: 10px; font-weight: 800;
@@ -127,6 +134,10 @@
     .day-blank { background: transparent; border-color: transparent; }
     .day.weekend { background: var(--weekend-soft); border-color: #CBE8CE; }
     .day.has-schedule { border-color: #D7E4DB; box-shadow: inset 0 0 0 1px rgba(45, 99, 80, 0.03); }
+    .day.has-schedule:hover { box-shadow: 0 7px 18px rgba(23, 61, 48, 0.14); transform: translateY(-1px); }
+    .day.has-schedule:active { transform: scale(0.985); }
+    a.day { color: inherit; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .day-accent { height: 3px; border-radius: 999px; margin: 0 2px 1px; flex: 0 0 auto; }
     .day.today { box-shadow: 0 0 0 2px #2E7D5B, 0 10px 20px rgba(46, 125, 91, 0.14); }
     .day-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 27px; }
     .day-num {
@@ -136,19 +147,20 @@
     .day.weekend .day-num { background: rgba(122, 217, 127, 0.45); color: #184D2C; }
     .day.today .day-num { background: var(--forest); color: #fff; }
     .today-label { font-size: 8px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #2C7E42; }
-    .chips { display: flex; flex-direction: column; gap: 4px; }
+    .chips { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
     .chip {
-      display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; max-width: 100%;
-      border-radius: 999px; padding: 3px 7px; font-size: 10.5px; font-weight: 700; line-height: 1.2;
+      display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; max-width: 100%;
+      border-radius: 7px; padding: 4px 6px; font-size: 10.5px; font-weight: 800; line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 2px 5px rgba(23, 61, 48, 0.16);
     }
-    .chip-name { font-weight: 650; opacity: 0.92; }
-    .chip-short { display: none; font-weight: 800; }
-    .chip b { font-weight: 850; }
-    .chip-cottage { background: var(--cottage-bg); color: var(--cottage-ink); }
-    .chip-villa { background: var(--villa-bg); color: var(--villa-ink); }
-    .chip-fairbanks { background: var(--fairbanks-bg); color: var(--fairbanks-ink); }
-    .chip-extra { background: var(--extra-bg); color: var(--extra-ink); }
+    .chip-name { font-weight: 700; opacity: 0.96; }
+    .chip-short { display: none; font-weight: 900; }
+    .chip b { font-weight: 900; }
+    .chip-cottage { background: #0EA5E9; color: #FFFFFF; }
+    .chip-villa { background: #F97362; color: #FFFFFF; }
+    .chip-fairbanks { background: #1D4ED8; color: #FFFFFF; }
+    .chip-extra { background: #A28B5B; color: #FFFFFF; }
     .cell-paid {
       align-self: flex-start; margin-top: auto; border-radius: 999px; padding: 2px 7px;
       background: var(--gold-bg); color: var(--gold-ink); font-size: 10px; font-weight: 800;
@@ -162,6 +174,7 @@
     .day-card {
       border: 1px solid var(--line); border-radius: 18px; padding: 14px 15px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF5 100%);
+      scroll-margin-top: 16px;
     }
     .day-card.weekend { border-color: #CBE8CE; background: linear-gradient(180deg, #F8FDF8 0%, #F1FAF2 100%); }
     .day-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -175,9 +188,9 @@
     .detail-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 13px; }
     .detail-name { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--ink); }
     .detail-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
-    .dot-cottage { background: #2B7AC7; }
-    .dot-villa { background: #D96850; }
-    .dot-fairbanks { background: #2473C9; }
+    .dot-cottage { background: #0EA5E9; }
+    .dot-villa { background: #F97362; }
+    .dot-fairbanks { background: #1D4ED8; }
     .dot-extra { background: #A28B5B; }
     .detail-value { text-align: right; color: var(--muted); font-weight: 600; }
     .detail-paid {
@@ -218,8 +231,8 @@
       .day-top { min-height: 22px; justify-content: center; }
       .day-num { width: 21px; height: 21px; font-size: 10.5px; }
       .today-label { display: none !important; }
-      .chips { gap: 2px; }
-      .chip { padding: 2px 4px; font-size: 8.5px; gap: 2px; align-self: stretch; justify-content: center; }
+      .chips { gap: 3px; }
+      .chip { padding: 3px 2px; font-size: 8.5px; gap: 2px; border-radius: 5px; box-shadow: 0 1px 3px rgba(23, 61, 48, 0.18); }
       .chip-name { display: none; }
       .chip-short { display: inline; }
       .chip b { font-size: 9px; }
@@ -252,7 +265,7 @@
           </span>
           <span>Villa Ops</span>
         </div>
-        <div class="updated-pill"><span class="updated-dot"></span>Updated Dec 18, 2026 at 5:11 PM</div>
+        <div class="updated-pill"><span class="updated-dot"></span>Updated Dec 18, 2026 at 5:12 PM</div>
       </div>
       <h1>January 2027<br>Cleaning Schedule</h1>
       <p class="hero-meta">All properties &bull; 17 cleaning visits &bull; Monthly roster for the cleaning team</p>
@@ -267,9 +280,12 @@
       <div class="section-head">
         <div>
           <h2 id="calendar-title">Monthly calendar</h2>
-          <p>Tap or scroll to see each day&rsquo;s cleaning details below.</p>
+          <p>Tap a colored date to jump to that day&rsquo;s cleaning details below.</p>
         </div>
         <div class="legend" aria-label="Legend">
+          <span class="legend-prop"><i class="swatch swatch-cottage"></i>Cottage</span>
+          <span class="legend-prop"><i class="swatch swatch-villa"></i>Villa</span>
+          <span class="legend-prop"><i class="swatch swatch-fairbanks"></i>Fairbanks</span>
           <span><b>s</b> same-day check-in</span>
           <span><b>L</b> late check-out</span>
           <span><b>Full / Half</b> Fairbanks</span>
@@ -290,6 +306,7 @@
 <div class="day day-blank" aria-hidden="true"></div>
 <div class="day day-blank" aria-hidden="true"></div>
 <div class="day" role="gridcell" aria-label="Friday, 1: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">1</span>
     
@@ -298,7 +315,8 @@
   
   
 </div>
-<div class="day weekend has-schedule" role="gridcell" aria-label="Saturday, 2: Villa 4 guests, paid 150, Villa cleaning note: please bring the trash bin out, include the blue bin.">
+<a class="day weekend has-schedule" href="#day-2027-01-02" role="gridcell" aria-label="Saturday, 2: Villa 4 guests, paid 150, Villa cleaning note: please bring the trash bin out, include the blue bin., tap to jump to daily details">
+  <div class="day-accent" style="background: #F97362;"></div>
   <div class="day-top">
     <span class="day-num">2</span>
     
@@ -306,8 +324,9 @@
   <div class="chips"><span class="chip chip-villa" title="Villa: 4 guests" aria-label="Villa: 4 guests"><span class="chip-name">Villa</span><span class="chip-short">V</span><b>4</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 150">150</span>
   <div class="cell-note" title="please bring the trash bin out, include the blue bin.">✎ please bring the trash bin out, include …</div><div class="cell-note-icon" aria-label="Note added">✎</div>
-</div>
+</a>
 <div class="day weekend" role="gridcell" aria-label="Sunday, 3: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">3</span>
     
@@ -316,7 +335,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Monday, 4: Cottage 2 guests, paid 100">
+<a class="day has-schedule" href="#day-2027-01-04" role="gridcell" aria-label="Monday, 4: Cottage 2 guests, paid 100, tap to jump to daily details">
+  <div class="day-accent" style="background: #0EA5E9;"></div>
   <div class="day-top">
     <span class="day-num">4</span>
     
@@ -324,8 +344,9 @@
   <div class="chips"><span class="chip chip-cottage" title="Cottage: 2 guests" aria-label="Cottage: 2 guests"><span class="chip-name">Cottage</span><span class="chip-short">C</span><b>2</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 100">100</span>
   
-</div>
-<div class="day has-schedule" role="gridcell" aria-label="Tuesday, 5: Fairbanks Full day, paid 140">
+</a>
+<a class="day has-schedule" href="#day-2027-01-05" role="gridcell" aria-label="Tuesday, 5: Fairbanks Full day, paid 140, tap to jump to daily details">
+  <div class="day-accent" style="background: #1D4ED8;"></div>
   <div class="day-top">
     <span class="day-num">5</span>
     
@@ -333,8 +354,9 @@
   <div class="chips"><span class="chip chip-fairbanks" title="Fairbanks: Full day" aria-label="Fairbanks: Full day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Full</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 140">140</span>
   
-</div>
+</a>
 <div class="day" role="gridcell" aria-label="Wednesday, 6: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">6</span>
     
@@ -344,6 +366,7 @@
   
 </div>
 <div class="day" role="gridcell" aria-label="Thursday, 7: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">7</span>
     
@@ -352,7 +375,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Friday, 8: Fairbanks Full day, paid 140">
+<a class="day has-schedule" href="#day-2027-01-08" role="gridcell" aria-label="Friday, 8: Fairbanks Full day, paid 140, tap to jump to daily details">
+  <div class="day-accent" style="background: #1D4ED8;"></div>
   <div class="day-top">
     <span class="day-num">8</span>
     
@@ -360,8 +384,9 @@
   <div class="chips"><span class="chip chip-fairbanks" title="Fairbanks: Full day" aria-label="Fairbanks: Full day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Full</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 140">140</span>
   
-</div>
-<div class="day weekend has-schedule" role="gridcell" aria-label="Saturday, 9: Cottage 2 guests, paid 100, Cottage cleaning note: please bring the trash bin out. No blue bin.">
+</a>
+<a class="day weekend has-schedule" href="#day-2027-01-09" role="gridcell" aria-label="Saturday, 9: Cottage 2 guests, paid 100, Cottage cleaning note: please bring the trash bin out. No blue bin., tap to jump to daily details">
+  <div class="day-accent" style="background: #0EA5E9;"></div>
   <div class="day-top">
     <span class="day-num">9</span>
     
@@ -369,8 +394,9 @@
   <div class="chips"><span class="chip chip-cottage" title="Cottage: 2 guests" aria-label="Cottage: 2 guests"><span class="chip-name">Cottage</span><span class="chip-short">C</span><b>2</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 100">100</span>
   <div class="cell-note" title="please bring the trash bin out. No blue bin.">✎ please bring the trash bin out. No blue …</div><div class="cell-note-icon" aria-label="Note added">✎</div>
-</div>
+</a>
 <div class="day weekend" role="gridcell" aria-label="Sunday, 10: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">10</span>
     
@@ -380,6 +406,7 @@
   
 </div>
 <div class="day" role="gridcell" aria-label="Monday, 11: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">11</span>
     
@@ -388,7 +415,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Tuesday, 12: Villa 4 guests, Fairbanks Full day, paid 290">
+<a class="day has-schedule" href="#day-2027-01-12" role="gridcell" aria-label="Tuesday, 12: Villa 4 guests, Fairbanks Full day, paid 290, tap to jump to daily details">
+  <div class="day-accent" style="background: linear-gradient(90deg, #F97362, #1D4ED8);"></div>
   <div class="day-top">
     <span class="day-num">12</span>
     
@@ -396,8 +424,9 @@
   <div class="chips"><span class="chip chip-villa" title="Villa: 4 guests" aria-label="Villa: 4 guests"><span class="chip-name">Villa</span><span class="chip-short">V</span><b>4</b></span><span class="chip chip-fairbanks" title="Fairbanks: Full day" aria-label="Fairbanks: Full day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Full</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 290">290</span>
   
-</div>
+</a>
 <div class="day" role="gridcell" aria-label="Wednesday, 13: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">13</span>
     
@@ -407,6 +436,7 @@
   
 </div>
 <div class="day" role="gridcell" aria-label="Thursday, 14: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">14</span>
     
@@ -415,7 +445,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Friday, 15: Cottage 3 guests, Fairbanks Full day, paid 240">
+<a class="day has-schedule" href="#day-2027-01-15" role="gridcell" aria-label="Friday, 15: Cottage 3 guests, Fairbanks Full day, paid 240, tap to jump to daily details">
+  <div class="day-accent" style="background: linear-gradient(90deg, #0EA5E9, #1D4ED8);"></div>
   <div class="day-top">
     <span class="day-num">15</span>
     
@@ -423,8 +454,9 @@
   <div class="chips"><span class="chip chip-cottage" title="Cottage: 3 guests" aria-label="Cottage: 3 guests"><span class="chip-name">Cottage</span><span class="chip-short">C</span><b>3</b></span><span class="chip chip-fairbanks" title="Fairbanks: Full day" aria-label="Fairbanks: Full day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Full</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 240">240</span>
   
-</div>
+</a>
 <div class="day weekend" role="gridcell" aria-label="Saturday, 16: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">16</span>
     
@@ -434,6 +466,7 @@
   
 </div>
 <div class="day weekend" role="gridcell" aria-label="Sunday, 17: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">17</span>
     
@@ -442,7 +475,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Monday, 18: Villa 4 guests, paid 150">
+<a class="day has-schedule" href="#day-2027-01-18" role="gridcell" aria-label="Monday, 18: Villa 4 guests, paid 150, tap to jump to daily details">
+  <div class="day-accent" style="background: #F97362;"></div>
   <div class="day-top">
     <span class="day-num">18</span>
     
@@ -450,8 +484,9 @@
   <div class="chips"><span class="chip chip-villa" title="Villa: 4 guests" aria-label="Villa: 4 guests"><span class="chip-name">Villa</span><span class="chip-short">V</span><b>4</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 150">150</span>
   
-</div>
-<div class="day has-schedule" role="gridcell" aria-label="Tuesday, 19: Fairbanks Full day, paid 140">
+</a>
+<a class="day has-schedule" href="#day-2027-01-19" role="gridcell" aria-label="Tuesday, 19: Fairbanks Full day, paid 140, tap to jump to daily details">
+  <div class="day-accent" style="background: #1D4ED8;"></div>
   <div class="day-top">
     <span class="day-num">19</span>
     
@@ -459,8 +494,9 @@
   <div class="chips"><span class="chip chip-fairbanks" title="Fairbanks: Full day" aria-label="Fairbanks: Full day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Full</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 140">140</span>
   
-</div>
+</a>
 <div class="day" role="gridcell" aria-label="Wednesday, 20: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">20</span>
     
@@ -470,6 +506,7 @@
   
 </div>
 <div class="day" role="gridcell" aria-label="Thursday, 21: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">21</span>
     
@@ -478,7 +515,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Friday, 22: Fairbanks Full day, paid 140">
+<a class="day has-schedule" href="#day-2027-01-22" role="gridcell" aria-label="Friday, 22: Fairbanks Full day, paid 140, tap to jump to daily details">
+  <div class="day-accent" style="background: #1D4ED8;"></div>
   <div class="day-top">
     <span class="day-num">22</span>
     
@@ -486,8 +524,9 @@
   <div class="chips"><span class="chip chip-fairbanks" title="Fairbanks: Full day" aria-label="Fairbanks: Full day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Full</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 140">140</span>
   
-</div>
-<div class="day weekend has-schedule" role="gridcell" aria-label="Saturday, 23: Cottage 2 guests, paid 100, Cottage cleaning note: please bring the trash bin out. No blue bin.">
+</a>
+<a class="day weekend has-schedule" href="#day-2027-01-23" role="gridcell" aria-label="Saturday, 23: Cottage 2 guests, paid 100, Cottage cleaning note: please bring the trash bin out. No blue bin., tap to jump to daily details">
+  <div class="day-accent" style="background: #0EA5E9;"></div>
   <div class="day-top">
     <span class="day-num">23</span>
     
@@ -495,8 +534,9 @@
   <div class="chips"><span class="chip chip-cottage" title="Cottage: 2 guests" aria-label="Cottage: 2 guests"><span class="chip-name">Cottage</span><span class="chip-short">C</span><b>2</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 100">100</span>
   <div class="cell-note" title="please bring the trash bin out. No blue bin.">✎ please bring the trash bin out. No blue …</div><div class="cell-note-icon" aria-label="Note added">✎</div>
-</div>
+</a>
 <div class="day weekend" role="gridcell" aria-label="Sunday, 24: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">24</span>
     
@@ -506,6 +546,7 @@
   
 </div>
 <div class="day" role="gridcell" aria-label="Monday, 25: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">25</span>
     
@@ -514,7 +555,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Tuesday, 26: Fairbanks Full day, paid 140">
+<a class="day has-schedule" href="#day-2027-01-26" role="gridcell" aria-label="Tuesday, 26: Fairbanks Full day, paid 140, tap to jump to daily details">
+  <div class="day-accent" style="background: #1D4ED8;"></div>
   <div class="day-top">
     <span class="day-num">26</span>
     
@@ -522,8 +564,9 @@
   <div class="chips"><span class="chip chip-fairbanks" title="Fairbanks: Full day" aria-label="Fairbanks: Full day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Full</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 140">140</span>
   
-</div>
+</a>
 <div class="day" role="gridcell" aria-label="Wednesday, 27: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">27</span>
     
@@ -533,6 +576,7 @@
   
 </div>
 <div class="day" role="gridcell" aria-label="Thursday, 28: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">28</span>
     
@@ -541,7 +585,8 @@
   
   
 </div>
-<div class="day has-schedule" role="gridcell" aria-label="Friday, 29: Cottage 2 guests, Fairbanks Half day, paid 240">
+<a class="day has-schedule" href="#day-2027-01-29" role="gridcell" aria-label="Friday, 29: Cottage 2 guests, Fairbanks Half day, paid 240, tap to jump to daily details">
+  <div class="day-accent" style="background: linear-gradient(90deg, #0EA5E9, #1D4ED8);"></div>
   <div class="day-top">
     <span class="day-num">29</span>
     
@@ -549,8 +594,9 @@
   <div class="chips"><span class="chip chip-cottage" title="Cottage: 2 guests" aria-label="Cottage: 2 guests"><span class="chip-name">Cottage</span><span class="chip-short">C</span><b>2</b></span><span class="chip chip-fairbanks" title="Fairbanks: Half day" aria-label="Fairbanks: Half day"><span class="chip-name">Fairbanks</span><span class="chip-short">F</span><b>Half</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 240">240</span>
   
-</div>
+</a>
 <div class="day weekend" role="gridcell" aria-label="Saturday, 30: No cleaning scheduled">
+  
   <div class="day-top">
     <span class="day-num">30</span>
     
@@ -559,7 +605,8 @@
   
   
 </div>
-<div class="day weekend has-schedule" role="gridcell" aria-label="Sunday, 31: Villa 3 guests, paid 150, Villa cleaning note: please bring the trash bin out, include the blue bin.">
+<a class="day weekend has-schedule" href="#day-2027-01-31" role="gridcell" aria-label="Sunday, 31: Villa 3 guests, paid 150, Villa cleaning note: please bring the trash bin out, include the blue bin., tap to jump to daily details">
+  <div class="day-accent" style="background: #F97362;"></div>
   <div class="day-top">
     <span class="day-num">31</span>
     
@@ -567,7 +614,7 @@
   <div class="chips"><span class="chip chip-villa" title="Villa: 3 guests" aria-label="Villa: 3 guests"><span class="chip-name">Villa</span><span class="chip-short">V</span><b>3</b></span></div>
   <span class="cell-paid" aria-label="Daily cleaning total 150">150</span>
   <div class="cell-note" title="please bring the trash bin out, include the blue bin.">✎ please bring the trash bin out, include …</div><div class="cell-note-icon" aria-label="Note added">✎</div>
-</div>
+</a>
       </div>
     </section>
 
@@ -817,8 +864,22 @@
 
     <footer class="foot">
       <span><strong>Villa Ops</strong> &bull; Cleaning Schedule &bull; January 2027</span>
-      <span>Generated Dec 18, 2026 at 5:11 PM</span>
+      <span>Generated Dec 18, 2026 at 5:12 PM</span>
     </footer>
   </div>
+  <script>
+    document.querySelectorAll('a.day[href^="#day-"]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var targetId = link.getAttribute('href').slice(1);
+        var target = document.getElementById(targetId);
+        if (!target) { return; }
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.history && history.replaceState) {
+          history.replaceState(null, '', '#' + targetId);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
