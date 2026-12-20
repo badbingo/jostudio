@@ -4,196 +4,542 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-title-zh="J &amp; O Studio · 把日常小事做得更值得" data-title-en="J &amp; O Studio · Thoughtful apps for everyday life">J &amp; O Studio · 把日常小事做得更值得</title>
-  <meta name="description" data-description-zh="J &amp; O Studio 独立应用工作室，产品涵盖学习专注、个人财务、冥想陪伴、传统练习与居住管理。" data-description-en="J &amp; O Studio is an independent app studio creating tools for learning, money, mindfulness, traditional practice and property management." content="J &amp; O Studio 独立应用工作室，产品涵盖学习专注、个人财务、冥想陪伴、传统练习与居住管理。">
-  <meta name="theme-color" content="#0d1016">
-  <meta property="og:title" content="J & O Studio">
+  <title data-title-zh="J &amp; O Studio Inc. · 圣地亚哥 App 设计工作室" data-title-en="J &amp; O Studio Inc. · App design studio in San Diego">J &amp; O Studio Inc. · 圣地亚哥 App 设计工作室</title>
+  <meta name="description" data-description-zh="J &amp; O Studio Inc. 是一家位于加州圣地亚哥的独立 App 设计工作室，提供产品策略、界面设计、iOS 开发与 App Store 上架。了解 Wheel of Life、Studyflow Club、Affordly Pro、小周天速成与开发中的 Aircnc。" data-description-en="J &amp; O Studio Inc. is an independent app design studio based in San Diego, California. We design, build and ship thoughtful iOS apps, including Wheel of Life, Studyflow Club, Affordly Pro, XiaoZhouTian and Aircnc." content="J &amp; O Studio Inc. 是一家位于加州圣地亚哥的独立 App 设计工作室，提供产品策略、界面设计、iOS 开发与 App Store 上架。">
+  <meta name="theme-color" content="#f3efe6">
+  <meta property="og:title" content="J & O Studio Inc. — App design studio in San Diego">
+  <meta property="og:description" content="A San Diego app design studio crafting thoughtful products from first sketch to App Store release.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og-studio.png">
+  <meta property="og:url" content="https://jostudio.app/">
+  <meta property="og:image" content="https://jostudio.app/assets/og-studio.png">
   <link rel="icon" type="image/png" href="assets/mark.png">
-  <link rel="preload" href="assets/fonts/Outfit-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Outfit-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
+<body id="top" class="home">
   <a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to content</span></a>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
 
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="./" aria-label="J & O Studio home">
-        <span class="brand-mark">J&amp;O</span>
-        <span class="brand-name">J &amp; O Studio<small>Apps for a considered life</small></span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="J &amp; O Studio Inc.">
+        <span class="brand-mark" aria-hidden="true">J&amp;O</span>
+        <span class="brand-text">
+          <strong>J &amp; O Studio</strong>
+          <small>App design studio · San Diego</small>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#apps"><span class="lang-zh">全部 App</span><span class="lang-en">Our apps</span></a>
-        <a href="#approach"><span class="lang-zh">我们的坚持</span><span class="lang-en">Our approach</span></a>
-        <a href="#contact"><span class="lang-zh">联系工作室</span><span class="lang-en">Contact</span></a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#work"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+        <a href="#studio"><span class="lang-zh">工作室</span><span class="lang-en">Studio</span></a>
+        <a href="#approach"><span class="lang-zh">方式</span><span class="lang-en">Approach</span></a>
+        <a href="#contact"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
       </nav>
-      <div class="nav-actions">
+
+      <div class="header-actions">
         <button class="lang-switch" type="button" data-lang-switch aria-label="Switch to English">EN</button>
-        <a class="button button-primary button-small" href="#apps"><span class="lang-zh">探索产品</span><span class="lang-en">Explore apps</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+        <a class="btn btn-primary btn-sm" href="mailto:contact@jostudio.app">
+          <span class="lang-zh">开始项目</span><span class="lang-en">Let’s talk</span>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg>
+        </a>
       </div>
     </div>
+
+    <nav class="mobile-toc" aria-label="Section navigation">
+      <div class="container">
+        <a href="#work"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+        <a href="#studio"><span class="lang-zh">工作室</span><span class="lang-en">Studio</span></a>
+        <a href="#approach"><span class="lang-zh">方式</span><span class="lang-en">Approach</span></a>
+        <a href="#contact"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero studio-hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Independent iOS Studio</p>
-          <h1>
-            <span class="lang-zh">把日常的小事，<br><span class="accent-text">做得更值得。</span></span>
-            <span class="lang-en">Small everyday moments,<br>made <span class="accent-text">more meaningful.</span></span>
-          </h1>
-          <p class="hero-copy">
-            <span class="lang-zh">我们围绕真实生活设计 App：让学习更有节奏，让花费更有把握，让身心有处安放，也让出租与协作更清楚。</span>
-            <span class="lang-en">We design apps around real life: steady learning, confident spending, room to breathe, and clearer property collaboration.</span>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy-col">
+            <p class="eyebrow">
+              <span class="lang-zh">独立 App 设计工作室 · 圣地亚哥</span>
+              <span class="lang-en">Independent app design studio · San Diego, CA</span>
+            </p>
+            <h1>
+              <span class="lang-zh">设计值得<br>每天打开的 <em>App。</em></span>
+              <span class="lang-en">We design apps<br><em>worth keeping.</em></span>
+            </h1>
+            <p class="hero-lead">
+              <span class="lang-zh">J&amp;O Studio Inc. 是一家位于加州圣地亚哥的独立 App 设计工作室。我们把真实的生活需求，变成清晰、好看、也经得起日常使用的数字产品——从产品策略、界面设计，到 iOS 开发与上架。</span>
+              <span class="lang-en">J&amp;O Studio Inc. is an independent app design studio based in San Diego, California. We turn everyday needs into clear, considered digital products — from product strategy and interface design to iOS engineering and launch.</span>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#work">
+                <span class="lang-zh">查看精选作品</span><span class="lang-en">See selected work</span>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="mailto:contact@jostudio.app">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>
+                <span class="lang-zh">开始一个项目</span><span class="lang-en">Start a project</span>
+              </a>
+            </div>
+            <div class="hero-facts" aria-label="Studio facts">
+              <div class="fact">
+                <strong>04</strong>
+                <span><span class="lang-zh">已上架 App Store</span><span class="lang-en">Apps live on App Store</span></span>
+              </div>
+              <div class="fact">
+                <strong>01</strong>
+                <span><span class="lang-zh">正在开发的新品</span><span class="lang-en">New app in development</span></span>
+              </div>
+              <div class="fact">
+                <strong>iOS</strong>
+                <span><span class="lang-zh">设计 · 开发 · 上架</span><span class="lang-en">Design · Build · Launch</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="stage">
+              <div class="stage-canvas">
+                <span class="stage-watermark">J&amp;O</span>
+                <div class="hero-phone">
+                  <img src="wheeloflife/assets/screen-today.webp" alt="" fetchpriority="high" width="720" height="1565">
+                </div>
+                <div class="hero-art">
+                  <img src="wheeloflife/assets/pet-hero.webp" alt="" width="1100" height="1100">
+                </div>
+                <div class="rotor">
+                  <svg class="rotor-text" viewBox="0 0 100 100">
+                    <defs>
+                      <path id="rotorPath" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"></path>
+                    </defs>
+                    <text><textPath href="#rotorPath" startOffset="0">J&amp;O STUDIO INC · SAN DIEGO · </textPath></text>
+                  </svg>
+                  <span class="rotor-star">✦</span>
+                </div>
+              </div>
+              <div class="stage-label">
+                <span>Selected work — 01 / Wheel of Life</span>
+                <span>San Diego, CA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item"><span class="lang-zh">产品策略</span><span class="lang-en">Product strategy</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">UX / UI 设计</span><span class="lang-en">UX &amp; UI design</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">设计系统</span><span class="lang-en">Design systems</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">交互原型</span><span class="lang-en">Prototyping</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">iOS 开发</span><span class="lang-en">iOS engineering</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">App Store 上架</span><span class="lang-en">App Store launch</span><i class="ticker-star">✦</i></span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item"><span class="lang-zh">产品策略</span><span class="lang-en">Product strategy</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">UX / UI 设计</span><span class="lang-en">UX &amp; UI design</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">设计系统</span><span class="lang-en">Design systems</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">交互原型</span><span class="lang-en">Prototyping</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">iOS 开发</span><span class="lang-en">iOS engineering</span><i class="ticker-star">✦</i></span>
+          <span class="ticker-item"><span class="lang-zh">App Store 上架</span><span class="lang-en">App Store launch</span><i class="ticker-star">✦</i></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section studio" id="studio">
+      <div class="container">
+        <div class="section-top">
+          <p class="section-label">
+            <span class="num">01</span><span class="dot"></span>
+            <span><span class="lang-zh">工作室</span><span class="lang-en">The Studio</span></span>
           </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#apps"><span class="lang-zh">查看我们的 App</span><span class="lang-en">Meet our apps</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-            <a class="button button-secondary" href="mailto:jandostudioapp@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg><span class="lang-zh">与我们聊聊</span><span class="lang-en">Start a conversation</span></a>
-          </div>
-          <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check-circle"></use></svg><span class="lang-zh">4 款已上架 · 1 款即将推出 · 持续独立开发</span><span class="lang-en">4 available apps · 1 coming soon · Independently crafted</span></p>
+          <p class="section-note"><span class="lang-zh">加州 · 圣地亚哥</span><span class="lang-en">San Diego, California</span></p>
         </div>
-        <div class="hero-visual studio-orbit" aria-hidden="true">
-          <div class="hero-halo"></div>
-          <div class="hero-ring"></div>
-          <div class="orbit-core"><span>J&amp;O</span></div>
-          <div class="orbit-app one"><img src="wheeloflife/assets/app-icon.png" alt=""></div>
-          <div class="orbit-app two"><img src="studyflow/assets/icon.png" alt=""></div>
-          <div class="orbit-app three"><img src="affordly/assets/icon.png" alt=""></div>
-          <div class="orbit-app four"><img src="xzt/assets/icon.jpg" alt=""></div>
+
+        <div class="studio-grid">
+          <h2 class="section-title">
+            <span class="lang-zh">小团队，<br><em>把产品做深。</em></span>
+            <span class="lang-en">Small on purpose.<br><em>Deliberate by design.</em></span>
+          </h2>
+          <div class="studio-copy">
+            <p class="lead">
+              <span class="lang-zh">J&amp;O Studio Inc. 是一家位于美国加州圣地亚哥的独立 App 设计工作室。</span>
+              <span class="lang-en">J&amp;O Studio Inc. is an independent app design studio based in San Diego, California.</span>
+            </p>
+            <p>
+              <span class="lang-zh">我们专注做自己的产品：从第一个想法、交互原型和视觉语言，到 iOS 开发、测试与 App Store 上架，设计与工程始终在同一张桌子前完成。</span>
+              <span class="lang-en">We focus on our own products — from the first idea, prototype and visual language through iOS engineering, testing and App Store release. Design and engineering stay at the same table.</span>
+            </p>
+            <p>
+              <span class="lang-zh">我们相信好用的 App 应该安静而清楚：一秒就能看懂，长久使用仍然顺手。所以每一款产品都有自己的性格，也各自围绕真实的使用方式生长。</span>
+              <span class="lang-en">We believe a good app should feel quiet and clear: understood in a second, still natural after months of use. Each product earns its own character, shaped around how people actually use it.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="studio-stats">
+          <div class="stat">
+            <strong>04</strong>
+            <span><span class="lang-zh">已上架 App Store 的产品</span><span class="lang-en">Apps live on the App Store</span></span>
+          </div>
+          <div class="stat">
+            <strong>01</strong>
+            <span><span class="lang-zh">正在开发中的新产品</span><span class="lang-en">New product in development</span></span>
+          </div>
+          <div class="stat">
+            <strong>iOS</strong>
+            <span><span class="lang-zh">设计、开发与上架，一体化完成</span><span class="lang-en">Designed, built and shipped in-house</span></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="apps">
+    <section class="section section-work" id="work">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Our Apps</p>
-          <h2><span class="lang-zh">五种生活，各自精彩。</span><span class="lang-en">Different parts of life. One thoughtful approach.</span></h2>
-          <p><span class="lang-zh">从专注学习到财务决策，从每日呼吸到传统练习，再到房东与房客的日常协作。</span><span class="lang-en">From study focus to spending decisions, daily breathing to traditional practice, and collaboration between hosts and tenants.</span></p>
+        <div class="section-top">
+          <p class="section-label">
+            <span class="num">02</span><span class="dot"></span>
+            <span><span class="lang-zh">精选作品</span><span class="lang-en">Selected Work</span></span>
+          </p>
+          <p class="section-note"><span class="lang-zh">04 款已上架 · 01 款开发中</span><span class="lang-en">04 live on the App Store · 01 in development</span></p>
         </div>
 
-        <div class="app-grid">
-          <a class="app-card app-card-wide card-wheel" href="wheeloflife/index.html">
-            <div class="app-card-decoration"></div>
-            <div class="app-card-top">
-              <img class="app-card-icon" src="wheeloflife/assets/app-icon.png" alt="Wheel of Life App 图标">
-              <span class="app-card-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
-            </div>
-            <div class="app-card-body">
-              <span class="status-pill"><span class="lang-zh">已上架 App Store</span><span class="lang-en">Available on the App Store</span></span>
-              <h3>Wheel of Life</h3>
-              <p><span class="lang-zh">把呼吸留给自己。冥想、脉轮与五行觉察，加上一只随练习成长的宠物伙伴，让关照自己成为日常。</span><span class="lang-en">A little room to breathe. Guided meditation, energy awareness and a growing companion make self-care a daily ritual.</span></p>
-              <span class="app-card-link"><span class="lang-zh">了解 Wheel of Life</span><span class="lang-en">Explore Wheel of Life</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
-            </div>
-          </a>
+        <div class="work-intro">
+          <h2 class="section-title">
+            <span class="lang-zh">由我们设计、开发，<br>并交到用户手中的 <em>App。</em></span>
+            <span class="lang-en">Products we’ve designed,<br>built and <em>shipped.</em></span>
+          </h2>
+          <p>
+            <span class="lang-zh">每一款产品都有自己的视觉语言与节奏。点开看看，它们如何把复杂的日常变得简单。</span>
+            <span class="lang-en">Every product has its own visual language and rhythm. Open a project to see how each one makes everyday life a little clearer.</span>
+          </p>
+        </div>
 
-          <a class="app-card card-study" href="studyflow/index.html">
-            <div class="app-card-decoration"></div>
-            <div class="app-card-top">
-              <img class="app-card-icon" src="studyflow/assets/icon.png" alt="Studyflow Club App 图标">
-              <span class="app-card-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+        <a class="work-feature" href="wheeloflife/index.html">
+          <div class="work-feature-visual">
+            <span class="work-no">01</span>
+            <div class="work-feature-phone">
+              <img src="wheeloflife/assets/screen-today.webp" alt="Wheel of Life 今日界面" loading="lazy" width="720" height="1565">
             </div>
-            <div class="app-card-body">
-              <span class="status-pill"><span class="lang-zh">已上架 App Store</span><span class="lang-en">Available on the App Store</span></span>
+            <div class="work-feature-art">
+              <img src="wheeloflife/assets/pet-hero.webp" alt="" loading="lazy" width="1100" height="1100">
+            </div>
+          </div>
+          <div class="work-feature-body">
+            <span class="status-pill"><span class="lang-zh">已上架 App Store</span><span class="lang-en">Live on the App Store</span></span>
+            <p class="project-kicker"><span class="lang-zh">正念 · 日常仪式</span><span class="lang-en">Mindfulness &amp; daily ritual</span></p>
+            <h3>Wheel of Life</h3>
+            <p>
+              <span class="lang-zh">把呼吸留给自己。冥想、呼吸练习与能量觉察，加上一只随练习成长的宠物伙伴，让关照自己成为温柔的日常。</span>
+              <span class="lang-en">A calmer daily ritual — guided meditation, breathing and energy awareness, with a pet companion that grows alongside you.</span>
+            </p>
+            <ul class="tags">
+              <li><span class="lang-zh">产品设计</span><span class="lang-en">Product design</span></li>
+              <li><span class="lang-zh">视觉系统</span><span class="lang-en">Visual system</span></li>
+              <li><span class="lang-zh">iOS</span><span class="lang-en">iOS</span></li>
+            </ul>
+            <span class="project-link"><span class="lang-zh">查看项目</span><span class="lang-en">View project</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+          </div>
+        </a>
+
+        <div class="work-grid">
+          <a class="project project--study" href="studyflow/index.html">
+            <div class="project-visual">
+              <img class="project-icon" src="studyflow/assets/icon.png" alt="" loading="lazy" width="512" height="512">
+              <span class="project-no">02</span>
+              <div class="project-phone">
+                <img src="studyflow/assets/home.webp" alt="Studyflow Club 今日首页界面" loading="lazy" width="900" height="1957">
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-kicker"><span class="lang-zh">教育 · 学习节奏</span><span class="lang-en">Education &amp; focus</span></p>
               <h3>Studyflow Club</h3>
-              <p><span class="lang-zh">让努力被看见，让进步有回响。为学生提供任务、课表与专注工具，也让家长以支持代替催促。</span><span class="lang-en">Where effort is seen and progress is recognized. Tasks, schedules and focus for students; encouragement for parents.</span></p>
-              <span class="app-card-link"><span class="lang-zh">了解 Studyflow</span><span class="lang-en">Explore Studyflow</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+              <p>
+                <span class="lang-zh">把任务、课表、专注计时与家庭鼓励放进同一个清楚的节奏，让努力被看见，也让进步有回响。</span>
+                <span class="lang-en">Tasks, timetables, focus sessions and family encouragement in one clear rhythm — built for students and the parents cheering them on.</span>
+              </p>
+              <ul class="tags">
+                <li><span class="lang-zh">产品设计</span><span class="lang-en">Product design</span></li>
+                <li><span class="lang-zh">UX / UI</span><span class="lang-en">UX / UI</span></li>
+                <li><span class="lang-zh">iOS</span><span class="lang-en">iOS</span></li>
+              </ul>
+              <div class="project-foot">
+                <span class="project-link"><span class="lang-zh">查看项目</span><span class="lang-en">View project</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+              </div>
             </div>
           </a>
 
-          <a class="app-card card-afford" href="affordly/index.html">
-            <div class="app-card-decoration"></div>
-            <div class="app-card-top">
-              <img class="app-card-icon" src="affordly/assets/icon.png" alt="Affordly Pro App 图标">
-              <span class="app-card-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+          <a class="project project--afford" href="affordly/index.html">
+            <div class="project-visual">
+              <img class="project-icon" src="affordly/assets/icon.png" alt="" loading="lazy" width="512" height="512">
+              <span class="project-no">03</span>
+              <div class="project-phone">
+                <img src="affordly/assets/budget.webp" alt="Affordly Pro 每日动态预算界面" loading="lazy" width="900" height="1957">
+              </div>
             </div>
-            <div class="app-card-body">
-              <span class="status-pill"><span class="lang-zh">已上架 App Store</span><span class="lang-en">Available on the App Store</span></span>
+            <div class="project-body">
+              <p class="project-kicker"><span class="lang-zh">个人财务 · 消费决策</span><span class="lang-en">Personal finance</span></p>
               <h3>Affordly Pro</h3>
-              <p><span class="lang-zh">不只记录花了多少，更帮你决定现在能不能花。每日安全额度、消费决策沙盘与愿望储蓄，让花钱更有把握。</span><span class="lang-en">Not just where money went, but whether it is okay to spend now. A clear daily allowance, purchase sandbox and wishlist savings.</span></p>
-              <span class="app-card-link"><span class="lang-zh">了解 Affordly Pro</span><span class="lang-en">Explore Affordly Pro</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+              <p>
+                <span class="lang-zh">把收入、固定支出与储蓄目标，变成一个清楚的每日可用额度，让每一次消费更有把握。</span>
+                <span class="lang-en">A spending decision system that turns income, fixed costs and savings goals into one clear daily number.</span>
+              </p>
+              <ul class="tags">
+                <li><span class="lang-zh">产品设计</span><span class="lang-en">Product design</span></li>
+                <li><span class="lang-zh">UX / UI</span><span class="lang-en">UX / UI</span></li>
+                <li><span class="lang-zh">iOS</span><span class="lang-en">iOS</span></li>
+              </ul>
+              <div class="project-foot">
+                <span class="project-link"><span class="lang-zh">查看项目</span><span class="lang-en">View project</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+              </div>
             </div>
           </a>
 
-          <a class="app-card card-xzt" href="xzt/index.html">
-            <div class="app-card-decoration"></div>
-            <div class="app-card-top">
-              <img class="app-card-icon" src="xzt/assets/icon.jpg" alt="小周天速成 App 图标">
-              <span class="app-card-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+          <a class="project project--xzt" href="xzt/index.html">
+            <div class="project-visual">
+              <img class="project-icon" src="xzt/assets/icon.jpg" alt="" loading="lazy" width="512" height="512">
+              <span class="project-no">04</span>
+              <div class="project-phone">
+                <img src="xzt/assets/practice.webp" alt="小周天速成练习引导界面" loading="lazy" width="900" height="1951">
+              </div>
             </div>
-            <div class="app-card-body">
-              <span class="status-pill"><span class="lang-zh">已上架 App Store</span><span class="lang-en">Available on the App Store</span></span>
+            <div class="project-body">
+              <p class="project-kicker"><span class="lang-zh">传统练习 · 身心健康</span><span class="lang-en">Traditional practice</span></p>
               <h3><span class="lang-zh">小周天速成</span><span class="lang-en">XiaoZhouTian</span></h3>
-              <p><span class="lang-zh">循序渐进的 21 天练习旅程。以语音引导、呼吸节奏与经络示意，帮助初学者安心入门、持续记录。</span><span class="lang-en">A guided 21-day practice journey with audio instruction, breathing rhythms and meridian visuals for mindful beginners.</span></p>
-              <span class="app-card-link"><span class="lang-zh">了解小周天</span><span class="lang-en">Explore XiaoZhouTian</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+              <p>
+                <span class="lang-zh">循序渐进的 21 天练习旅程。以语音引导、呼吸节奏与经络示意，陪初学者安心入门，也记录每一天的坚持。</span>
+                <span class="lang-en">A guided 21-day practice journey with audio instruction, breathing rhythm and meridian visuals — a considered entry point for beginners.</span>
+              </p>
+              <ul class="tags">
+                <li><span class="lang-zh">产品设计</span><span class="lang-en">Product design</span></li>
+                <li><span class="lang-zh">视觉系统</span><span class="lang-en">Visual system</span></li>
+                <li><span class="lang-zh">iOS</span><span class="lang-en">iOS</span></li>
+              </ul>
+              <div class="project-foot">
+                <span class="project-link"><span class="lang-zh">查看项目</span><span class="lang-en">View project</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+              </div>
             </div>
           </a>
 
-          <a class="app-card card-aircnc" href="aircnc/index.html">
-            <div class="app-card-decoration"></div>
-            <div class="app-card-top">
-              <img class="app-card-icon" src="aircnc/assets/icon.png" alt="Aircnc App 图标">
-              <span class="status-pill"><span class="lang-zh">即将推出</span><span class="lang-en">Coming soon</span></span>
+          <a class="project project--aircnc" href="aircnc/index.html">
+            <div class="project-visual">
+              <img class="project-icon" src="aircnc/assets/icon.png" alt="" loading="lazy" width="512" height="512">
+              <span class="project-no">05</span>
+              <div class="project-phone">
+                <img src="aircnc/assets/properties.webp" alt="Aircnc 房屋与单元管理界面" loading="lazy" width="900" height="1957">
+              </div>
             </div>
-            <div class="app-card-body">
+            <div class="project-body">
+              <span class="status-pill soon"><span class="lang-zh">开发中 · 即将推出</span><span class="lang-en">In development · Coming soon</span></span>
+              <p class="project-kicker"><span class="lang-zh">居住 · 协作</span><span class="lang-en">Home &amp; collaboration</span></p>
               <h3>Aircnc</h3>
-              <p><span class="lang-zh">让房东与房客的连接更简单：房屋档案、邀请协作、维修进度与双语沟通，都在同一个空间里。</span><span class="lang-en">A clearer way for hosts and tenants to connect: property profiles, invitations, maintenance updates and conversation in one place.</span></p>
-              <span class="app-card-link"><span class="lang-zh">查看产品预览</span><span class="lang-en">View product preview</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+              <p>
+                <span class="lang-zh">让房东与房客更简单地协作：房屋档案、维修进度与日常沟通，都放在同一个清晰的空间里。</span>
+                <span class="lang-en">A calmer way to manage a home together — property profiles, maintenance updates and everyday conversation in one place.</span>
+              </p>
+              <ul class="tags">
+                <li><span class="lang-zh">产品设计</span><span class="lang-en">Product design</span></li>
+                <li><span class="lang-zh">UX / UI</span><span class="lang-en">UX / UI</span></li>
+                <li><span class="lang-zh">iOS</span><span class="lang-en">iOS</span></li>
+              </ul>
+              <div class="project-foot">
+                <span class="project-link"><span class="lang-zh">查看预览</span><span class="lang-en">View preview</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+              </div>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section section-band" id="approach">
-      <div class="container studio-values">
-        <div class="section-head" style="margin:0">
-          <p class="eyebrow">Our Approach</p>
-          <h2><span class="lang-zh">技术之外，<br>更在乎日常的感受。</span><span class="lang-en">Useful technology,<br>with a human touch.</span></h2>
-          <p><span class="lang-zh">小团队也可以把细节做完整。我们从真实问题出发，让每一款产品都有自己的性格，也有清楚的边界。</span><span class="lang-en">A small team can still care deeply about details. We start with real problems, giving each product its own character and clear boundaries.</span></p>
+    <section class="section section-dark" id="approach">
+      <div class="container">
+        <div class="section-top">
+          <p class="section-label">
+            <span class="num">03</span><span class="dot"></span>
+            <span><span class="lang-zh">我们的方式</span><span class="lang-en">How We Work</span></span>
+          </p>
+          <p class="section-note"><span class="lang-zh">从想法到上架</span><span class="lang-en">From first idea to App Store</span></p>
         </div>
-        <div class="value-list">
-          <article class="value-row"><span>01</span><div><h3><span class="lang-zh">先解决真实问题</span><span class="lang-en">Real problems first</span></h3><p><span class="lang-zh">不只堆叠功能，而是回答“今天第一件事该做什么”“这笔消费是否合适”。</span><span class="lang-en">Not more features for their own sake, but clear answers for the next real decision.</span></p></div></article>
-          <article class="value-row"><span>02</span><div><h3><span class="lang-zh">设计与内容共同工作</span><span class="lang-en">Design and content together</span></h3><p><span class="lang-zh">每个产品采用贴合自身的视觉语言，让信息易读、操作好懂、重点清楚。</span><span class="lang-en">Each app has its own visual language, with readable information and obvious next steps.</span></p></div></article>
-          <article class="value-row"><span>03</span><div><h3><span class="lang-zh">尊重隐私与选择</span><span class="lang-en">Privacy and choice matter</span></h3><p><span class="lang-zh">围绕账号、同步、提醒与数据删除提供明确选择，不用模糊表述代替控制。</span><span class="lang-en">Clear choices for accounts, sync, notifications and data deletion, without hiding behind ambiguity.</span></p></div></article>
+
+        <div class="approach-grid">
+          <div class="approach-intro">
+            <h2 class="section-title">
+              <span class="lang-zh">设计与工程，<br><em>在同一张桌上。</em></span>
+              <span class="lang-en">Design and engineering,<br><em>at the same table.</em></span>
+            </h2>
+            <p>
+              <span class="lang-zh">我们不是把设计交给设计、把开发交给开发。策略、界面、动效与工程由同一支团队负责，让每一个想法都能完整落地。</span>
+              <span class="lang-en">Strategy, interface, motion and engineering stay with the same team, so ideas survive the journey from sketch to shipped product.</span>
+            </p>
+            <a class="link-arrow" href="mailto:contact@jostudio.app">
+              <span class="lang-zh">聊聊你的项目</span><span class="lang-en">Start a conversation</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
+            </a>
+          </div>
+
+          <div class="approach-list">
+            <article class="approach-row">
+              <span class="row-num">01</span>
+              <div>
+                <h3><span class="lang-zh">产品与体验</span><span class="lang-en">Product &amp; experience</span></h3>
+                <p>
+                  <span class="lang-zh">从真实使用场景出发，梳理信息与流程，把复杂问题收敛成几件清楚的小事。</span>
+                  <span class="lang-en">We start with the moment of use, shape the information and flow, then reduce complexity to a few clear actions.</span>
+                </p>
+                <ul class="approach-tags">
+                  <li><span class="lang-zh">产品策略</span><span class="lang-en">Strategy</span></li>
+                  <li><span class="lang-zh">用户流程</span><span class="lang-en">User flows</span></li>
+                  <li><span class="lang-zh">原型</span><span class="lang-en">Prototyping</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="approach-row">
+              <span class="row-num">02</span>
+              <div>
+                <h3><span class="lang-zh">界面与识别</span><span class="lang-en">Interface &amp; identity</span></h3>
+                <p>
+                  <span class="lang-zh">每款产品都有自己的色彩、字体、节奏与动效，不套模板，让界面和产品性格一致。</span>
+                  <span class="lang-en">Every product earns its own colour, type, rhythm and motion — no borrowed templates, just an interface that feels like the product.</span>
+                </p>
+                <ul class="approach-tags">
+                  <li><span class="lang-zh">UI 设计</span><span class="lang-en">UI design</span></li>
+                  <li><span class="lang-zh">设计系统</span><span class="lang-en">Design systems</span></li>
+                  <li><span class="lang-zh">动效</span><span class="lang-en">Motion</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="approach-row">
+              <span class="row-num">03</span>
+              <div>
+                <h3><span class="lang-zh">开发与上架</span><span class="lang-en">Build &amp; launch</span></h3>
+                <p>
+                  <span class="lang-zh">从 iOS 实现、细节打磨到测试与 App Store 发布，设计与工程一起对最终体验负责。</span>
+                  <span class="lang-en">From iOS implementation and polish to testing and App Store release, design and engineering share responsibility for the final experience.</span>
+                </p>
+                <ul class="approach-tags">
+                  <li><span class="lang-zh">iOS 开发</span><span class="lang-en">iOS engineering</span></li>
+                  <li><span class="lang-zh">测试</span><span class="lang-en">Testing</span></li>
+                  <li><span class="lang-zh">App Store</span><span class="lang-en">Release</span></li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <span id="cta"></span>
+    <section class="section contact" id="contact">
       <div class="container">
-        <div class="cta-panel">
-          <div>
-            <p class="eyebrow">Contact</p>
-            <h2><span class="lang-zh">有想法、问题或合作提议？</span><span class="lang-en">Have a question or an idea?</span></h2>
-            <p><span class="lang-zh">App 使用反馈、媒体与合作联系，都欢迎写信给我们。</span><span class="lang-en">Product feedback, press and collaboration inquiries are always welcome.</span></p>
-          </div>
-          <div class="cta-actions">
-            <a class="button button-primary" href="mailto:jandostudioapp@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>jandostudioapp@gmail.com</a>
+        <div class="section-top">
+          <p class="section-label">
+            <span class="num">04</span><span class="dot"></span>
+            <span><span class="lang-zh">联系我们</span><span class="lang-en">Contact</span></span>
+          </p>
+          <p class="section-note"><span class="lang-zh">加州 · 圣地亚哥</span><span class="lang-en">San Diego, California</span></p>
+        </div>
+
+        <div class="contact-grid">
+          <h2 class="section-title">
+            <span class="lang-zh">有一个 App 的想法？<br><em>我们把它做出来。</em></span>
+            <span class="lang-en">Have an app in mind?<br><em>Let’s make it real.</em></span>
+          </h2>
+          <div class="contact-side">
+            <p>
+              <span class="lang-zh">无论是一个全新的产品，还是想重新打磨现有的 App，都欢迎来信。产品使用上的问题，也请直接联系支持邮箱。</span>
+              <span class="lang-en">Whether you’re starting something new or rethinking an existing app, tell us what you have in mind. For help with an app already in your hands, reach support directly.</span>
+            </p>
+            <div class="contact-cards">
+              <a class="contact-card" href="mailto:contact@jostudio.app">
+                <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#mail"></use></svg></span>
+                <span class="contact-card-text">
+                  <span class="contact-card-label"><span class="lang-zh">新项目与合作</span><span class="lang-en">New projects &amp; general</span></span>
+                  <span class="contact-card-email">contact@jostudio.app</span>
+                </span>
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg>
+              </a>
+              <a class="contact-card" href="mailto:support@jostudio.app">
+                <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#mail"></use></svg></span>
+                <span class="contact-card-text">
+                  <span class="contact-card-label"><span class="lang-zh">产品与技术支持</span><span class="lang-en">Product &amp; technical support</span></span>
+                  <span class="contact-card-email">support@jostudio.app</span>
+                </span>
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <p class="contact-location">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span><span class="lang-zh">加州圣地亚哥</span><span class="lang-en">San Diego, California, USA</span></span>
+            </p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark">J&amp;O</span>
-        <div class="footer-copy"><strong>J &amp; O Studio</strong><span>© <span id="year">2026</span> J &amp; O Studio. All rights reserved.</span></div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brand-head">
+            <span class="brand-mark" aria-hidden="true">J&amp;O</span>
+            <p class="footer-brand-name">J&amp;O Studio Inc.</p>
+          </div>
+          <p class="footer-brand-tagline">
+            <span class="lang-zh">位于美国加州圣地亚哥的独立 App 设计工作室。从第一个想法，到 App Store 上架。</span>
+            <span class="lang-en">An independent app design studio in San Diego, California. From first idea to App Store release.</span>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3><span class="lang-zh">导航</span><span class="lang-en">Studio</span></h3>
+          <ul>
+            <li><a href="#work"><span class="lang-zh">精选作品</span><span class="lang-en">Work</span></a></li>
+            <li><a href="#studio"><span class="lang-zh">工作室</span><span class="lang-en">About</span></a></li>
+            <li><a href="#approach"><span class="lang-zh">我们的方式</span><span class="lang-en">Approach</span></a></li>
+            <li><a href="#contact"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3><span class="lang-zh">产品</span><span class="lang-en">Products</span></h3>
+          <ul>
+            <li><a href="wheeloflife/index.html">Wheel of Life</a></li>
+            <li><a href="studyflow/index.html">Studyflow Club</a></li>
+            <li><a href="affordly/index.html">Affordly Pro</a></li>
+            <li><a href="xzt/index.html"><span class="lang-zh">小周天速成</span><span class="lang-en">XiaoZhouTian</span></a></li>
+            <li><a href="aircnc/index.html">Aircnc</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--contact">
+          <h3><span class="lang-zh">联系</span><span class="lang-en">Contact</span></h3>
+          <ul>
+            <li><a href="mailto:contact@jostudio.app">contact@jostudio.app</a></li>
+            <li><a href="mailto:support@jostudio.app">support@jostudio.app</a></li>
+            <li><a href="https://github.com/badbingo/jostudio" target="_blank" rel="noopener">GitHub ↗</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/badbingo/jostudio" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:jandostudioapp@gmail.com"><span class="lang-zh">联系我们</span><span class="lang-en">Contact</span></a>
-        <a href="#apps"><span class="lang-zh">全部 App</span><span class="lang-en">All apps</span></a>
+
+      <div class="footer-bottom">
+        <span class="company">© <span id="year">2026</span> J&amp;O Studio Inc. <span class="lang-zh">保留所有权利。</span><span class="lang-en">All rights reserved.</span></span>
+        <span><span class="lang-zh">加州圣地亚哥</span><span class="lang-en">San Diego, California</span></span>
+        <div class="footer-meta-links">
+          <a href="mailto:contact@jostudio.app"><span class="lang-zh">联系我们</span><span class="lang-en">Contact</span></a>
+          <a href="#top"><span class="lang-zh">返回顶部 ↑</span><span class="lang-en">Back to top ↑</span></a>
+        </div>
       </div>
     </div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <script src="assets/site.js"></script>
 </body>
 </html>
