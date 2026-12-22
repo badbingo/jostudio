@@ -15,6 +15,79 @@ function demoGrowSeconds(flower) {
   return Math.min(10, Math.max(3, Math.round(flower.growSeconds / 10)));
 }
 
+function createDemoFriend(id, nickname, friendCode, xp, likeCount, entries) {
+  const now = Date.now();
+  const plots = Array.from({ length: 6 }, (_, index) => {
+    const entry = entries.find((item) => item.index === index);
+    if (!entry) return { index, job: null };
+    return {
+      index,
+      job: {
+        flowerKey: entry.flowerKey,
+        startedAt: new Date(now - 60000).toISOString(),
+        finishesAt: new Date(now + entry.seconds * 1000).toISOString(),
+      },
+    };
+  });
+  return {
+    playerId: id,
+    nickname,
+    friendCode,
+    xp,
+    since: new Date(now).toISOString(),
+    likeCount,
+    wateredAt: null,
+    likedAt: null,
+    garden: { plots },
+  };
+}
+
+function createDemoSocial() {
+  return {
+    friendCode: 'BLM7DEMO',
+    friends: [
+      createDemoFriend('demo-luna', 'Luna', 'LUNA2026', 320, 2, [
+        { index: 0, flowerKey: 'moonbell', seconds: 300 },
+        { index: 1, flowerKey: 'stardust_pea', seconds: 180 },
+      ]),
+      createDemoFriend('demo-xiaoman', '小满', 'XIAOMAN26', 140, 0, [
+        { index: 2, flowerKey: 'ember_lily', seconds: 600 },
+      ]),
+    ],
+    candidates: [
+      {
+        id: 'demo-mira',
+        nickname: 'Mira',
+        friendCode: 'MIRA2026',
+        xp: 720,
+        likeCount: 5,
+        entries: [{ index: 0, flowerKey: 'opal_rose', seconds: 900 }],
+      },
+    ],
+  };
+}
+
+function demoFriendGardenView(friend, now) {
+  const plots = (friend.garden?.plots || []).map((plot) => {
+    if (!plot.job) return { index: plot.index, job: null };
+    const finishes = new Date(plot.job.finishesAt).getTime();
+    return {
+      index: plot.index,
+      job: {
+        ...plot.job,
+        flowerName: flowerName(plot.job.flowerKey),
+        state: now >= finishes ? 'READY' : 'GROWING',
+        remainingSeconds: Math.max(0, Math.ceil((finishes - now) / 1000)),
+      },
+    };
+  });
+  return {
+    plots,
+    growingCount: plots.filter((plot) => plot.job?.state === 'GROWING').length,
+    readyCount: plots.filter((plot) => plot.job?.state === 'READY').length,
+  };
+}
+
 function saveDemoState(state) {
   try {
     localStorage.setItem(DEMO_KEY, JSON.stringify(state));
@@ -49,6 +122,7 @@ function createDemoState() {
     claimed: {},
     xp: 0,
     quests: {},
+    social: createDemoSocial(),
   };
   ensureDemoOrders(state);
   return state;
@@ -62,6 +136,7 @@ function loadDemoState() {
       if (parsed && parsed.wallet && Array.isArray(parsed.plots)) {
         parsed.xp = Number.isFinite(parsed.xp) ? parsed.xp : 0;
         parsed.quests = parsed.quests && typeof parsed.quests === 'object' ? parsed.quests : {};
+        parsed.social = parsed.social && typeof parsed.social === 'object' ? parsed.social : createDemoSocial();
         ensureDemoOrders(parsed);
         return parsed;
       }
@@ -357,6 +432,44 @@ function buildDemoView(state) {
     quests: questList,
   };
 
+  const socialFriends = ((state.social && state.social.friends) || []).map((friend) => {
+    const nextWaterAt = friend.wateredAt
+      ? new Date(new Date(friend.wateredAt).getTime() + 86400000)
+      : null;
+    const nextLikeAt = friend.likedAt
+      ? new Date(new Date(friend.likedAt).getTime() + 86400000)
+      : null;
+    return {
+      playerId: friend.playerId,
+      nickname: friend.nickname,
+      friendCode: friend.friendCode,
+      level: levelInfo(friend.xp || 0).level,
+      xpTotal: friend.xp || 0,
+      friendSince: friend.since,
+      likeCount: friend.likeCount || 0,
+      wateredAt: friend.wateredAt || null,
+      likedAt: friend.likedAt || null,
+      nextWaterAt: nextWaterAt && nextWaterAt.getTime() > now ? nextWaterAt.toISOString() : null,
+      nextLikeAt: nextLikeAt && nextLikeAt.getTime() > now ? nextLikeAt.toISOString() : null,
+      canWater: !nextWaterAt || nextWaterAt.getTime() <= now,
+      canLike: !nextLikeAt || nextLikeAt.getTime() <= now,
+      garden: demoFriendGardenView(friend, now),
+    };
+  });
+  const social = {
+    serverTime: iso,
+    profile: {
+      playerId: 'demo-player',
+      nickname: 'Mira',
+      friendCode: (state.social && state.social.friendCode) || 'BLM7DEMO',
+      level: levelInfo(state.xp || 0).level,
+      xpTotal: state.xp || 0,
+    },
+    friends: socialFriends,
+    incomingRequests: [],
+    outgoingRequests: [],
+  };
+
   return {
     serverTime: iso,
     wallet: { ...state.wallet },
@@ -364,6 +477,7 @@ function buildDemoView(state) {
     codex,
     achievements,
     progression,
+    social,
     shop,
     breeding,
     orders,
@@ -556,6 +670,67 @@ const demoActions = {
     if (quest.rewardStardust > 0) {
       demoState.ledger.push(makeLedger('stardust', quest.rewardStardust, 'QUEST_REWARD', 'quest', key));
     }
+    saveDemoState(demoState);
+  },
+
+  sendFriendRequest(friendCode) {
+    const code = String(friendCode || '').trim().toUpperCase();
+    if (!code) throw new Error('请输入好友码');
+    if (code === demoState.social.friendCode) throw new Error('不能添加自己为好友');
+    if (demoState.social.friends.some((friend) => friend.friendCode.toUpperCase() === code)) {
+      throw new Error('你们已经是好友了');
+    }
+    const candidate = (demoState.social.candidates || []).find(
+      (item) => item.friendCode.toUpperCase() === code,
+    );
+    if (!candidate) throw new Error('未找到该好友码对应的玩家（演示码：MIRA2026）');
+    demoState.social.friends.push(
+      createDemoFriend(
+        candidate.id,
+        candidate.nickname,
+        candidate.friendCode,
+        candidate.xp,
+        candidate.likeCount,
+        candidate.entries,
+      ),
+    );
+    saveDemoState(demoState);
+  },
+
+  waterFriend(friendId) {
+    const friend = demoState.social.friends.find((item) => item.playerId === friendId);
+    if (!friend) throw new Error('好友不存在');
+    const now = Date.now();
+    if (friend.wateredAt && now - new Date(friend.wateredAt).getTime() < 86400000) {
+      throw new Error('今天已经给这位好友浇过水了');
+    }
+    friend.wateredAt = new Date(now).toISOString();
+    for (const plot of friend.garden.plots) {
+      if (!plot.job) continue;
+      const finishes = new Date(plot.job.finishesAt).getTime();
+      if (finishes > now) {
+        plot.job.finishesAt = new Date(Math.max(now, finishes - 60000)).toISOString();
+      }
+    }
+    saveDemoState(demoState);
+  },
+
+  likeFriend(friendId) {
+    const friend = demoState.social.friends.find((item) => item.playerId === friendId);
+    if (!friend) throw new Error('好友不存在');
+    const now = Date.now();
+    if (friend.likedAt && now - new Date(friend.likedAt).getTime() < 86400000) {
+      throw new Error('今天已经给这位好友点过赞了');
+    }
+    friend.likedAt = new Date(now).toISOString();
+    friend.likeCount = (friend.likeCount || 0) + 1;
+    saveDemoState(demoState);
+  },
+
+  removeFriend(friendId) {
+    demoState.social.friends = demoState.social.friends.filter(
+      (item) => item.playerId !== friendId,
+    );
     saveDemoState(demoState);
   },
 };

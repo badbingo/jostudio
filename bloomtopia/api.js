@@ -67,6 +67,7 @@ const apiAdapter = {
       codex,
       achievements,
       progression,
+      social,
       shop,
       breeding,
       orders,
@@ -79,6 +80,7 @@ const apiAdapter = {
       this.request('GET', '/codex'),
       this.request('GET', '/achievements'),
       this.request('GET', '/progression'),
+      this.request('GET', '/social/friends'),
       this.request('GET', '/economy/shop'),
       this.request('GET', '/breeding'),
       this.request('GET', '/orders'),
@@ -103,6 +105,7 @@ const apiAdapter = {
       codex,
       achievements,
       progression,
+      social,
       shop,
       breeding,
       orders: {
@@ -159,6 +162,49 @@ const apiAdapter = {
     await this.request(
       'POST',
       `/progression/quests/${encodeURIComponent(key)}/claim`,
+      {},
+    );
+  },
+
+  async sendFriendRequest(friendCode) {
+    await this.request('POST', '/social/friends/requests', { friendCode });
+  },
+
+  async acceptFriendRequest(id) {
+    await this.request(
+      'POST',
+      `/social/friends/requests/${encodeURIComponent(id)}/accept`,
+      {},
+    );
+  },
+
+  async rejectFriendRequest(id) {
+    await this.request(
+      'POST',
+      `/social/friends/requests/${encodeURIComponent(id)}/reject`,
+      {},
+    );
+  },
+
+  async removeFriend(playerId) {
+    await this.request(
+      'DELETE',
+      `/social/friends/${encodeURIComponent(playerId)}`,
+    );
+  },
+
+  async waterFriend(playerId) {
+    await this.request(
+      'POST',
+      `/social/friends/${encodeURIComponent(playerId)}/water`,
+      {},
+    );
+  },
+
+  async likeFriend(playerId) {
+    await this.request(
+      'POST',
+      `/social/friends/${encodeURIComponent(playerId)}/like`,
       {},
     );
   },

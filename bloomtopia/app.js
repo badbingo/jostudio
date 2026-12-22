@@ -70,6 +70,7 @@ function renderContent() {
     shop: () => renderShop(view),
     breeding: () => renderBreeding(view),
     orders: () => renderOrders(view),
+    social: () => renderSocial(view),
     ledger: () => renderLedger(view),
   };
   content.innerHTML = (renderers[activeTab] || renderers.garden)();
@@ -317,6 +318,62 @@ document.getElementById('content').addEventListener('click', async (event) => {
         if (mode === 'demo') demoActions.claimQuest(key);
         else await apiAdapter.claimQuest(key);
       }, '主线奖励已领取');
+      return;
+    }
+
+    if (action === 'send-friend-request') {
+      const input = document.getElementById('friend-code-input');
+      const code = input ? input.value.trim() : '';
+      if (!code) throw new Error('请输入好友码');
+      await runAction(async () => {
+        if (mode === 'demo') demoActions.sendFriendRequest(code);
+        else await apiAdapter.sendFriendRequest(code);
+      }, mode === 'demo' ? '演示好友已添加' : '好友请求已发送');
+      return;
+    }
+
+    if (action === 'accept-friend') {
+      const id = btn.dataset.request;
+      await runAction(async () => {
+        if (mode === 'api') await apiAdapter.acceptFriendRequest(id);
+      }, '已同意好友请求');
+      return;
+    }
+
+    if (action === 'reject-friend') {
+      const id = btn.dataset.request;
+      await runAction(async () => {
+        if (mode === 'api') await apiAdapter.rejectFriendRequest(id);
+      }, '已拒绝好友请求');
+      return;
+    }
+
+    if (action === 'remove-friend') {
+      const friendId = btn.dataset.friend;
+      const friendName = btn.dataset.name || '该好友';
+      if (!window.confirm(`确定删除好友「${friendName}」吗？`)) return;
+      await runAction(async () => {
+        if (mode === 'demo') demoActions.removeFriend(friendId);
+        else await apiAdapter.removeFriend(friendId);
+      }, '已删除好友');
+      return;
+    }
+
+    if (action === 'water-friend') {
+      const friendId = btn.dataset.friend;
+      await runAction(async () => {
+        if (mode === 'demo') demoActions.waterFriend(friendId);
+        else await apiAdapter.waterFriend(friendId);
+      }, '浇水成功，好友花朵加速 60 秒');
+      return;
+    }
+
+    if (action === 'like-friend') {
+      const friendId = btn.dataset.friend;
+      await runAction(async () => {
+        if (mode === 'demo') demoActions.likeFriend(friendId);
+        else await apiAdapter.likeFriend(friendId);
+      }, '点赞成功');
     }
   } catch (err) {
     toast(err.message || '操作失败', true);

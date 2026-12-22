@@ -207,6 +207,76 @@ function renderProgression(view) {
     <div class="grid grid-3">${cards}</div>`;
 }
 
+function renderSocial(view) {
+  const data = view.social || {};
+  const profile = data.profile || { nickname: '', friendCode: '-', level: 1, xpTotal: 0 };
+  const friends = data.friends || [];
+  const incoming = data.incomingRequests || [];
+  const outgoing = data.outgoingRequests || [];
+
+  const requestHtml = (item, incomingFlag) => `<div class="card subtle" style="padding:12px">
+    <div class="row between">
+      <div><strong>${esc(item.nickname)}</strong> <span class="badge blue">Lv.${esc(item.level)}</span><div class="muted tiny">好友码 ${esc(item.friendCode)} · ${esc(formatTime(item.createdAt))}</div></div>
+      ${incomingFlag ? `<div class="row"><button class="primary-btn small-btn" data-action="accept-friend" data-request="${esc(item.id)}">同意</button><button class="ghost-btn small-btn" data-action="reject-friend" data-request="${esc(item.id)}">拒绝</button></div>` : '<span class="badge gold">等待对方同意</span>'}
+    </div>
+  </div>`;
+
+  const incomingHtml = incoming.length
+    ? `<div class="stack" style="gap:8px">${incoming.map((item) => requestHtml(item, true)).join('')}</div>`
+    : '<div class="empty-state">暂无收到的好友请求</div>';
+  const outgoingHtml = outgoing.length
+    ? `<div class="stack" style="gap:8px">${outgoing.map((item) => requestHtml(item, false)).join('')}</div>`
+    : '';
+
+  const friendCards = friends.length
+    ? friends.map((friend) => {
+        const plots = (friend.garden?.plots || [])
+          .map((plot) => {
+            const job = plot.job;
+            const label = job ? flowerName(job.flowerKey) : '空地';
+            const cls = job ? (job.state === 'READY' ? ' ready' : ' growing') : '';
+            return `<div class="friend-plot${cls}" title="${esc(label)}${job && job.remainingSeconds ? ` · 剩余 ${esc(formatRemaining(job.remainingSeconds * 1000))}` : ''}">${esc(label)}</div>`;
+          })
+          .join('');
+        const waterLabel = friend.canWater ? '浇水' : '已浇水';
+        const likeLabel = friend.canLike ? `点赞 (${esc(friend.likeCount || 0)})` : `已点赞 (${esc(friend.likeCount || 0)})`;
+        return `<div class="card">
+          <div class="row between">
+            <div><strong>${esc(friend.nickname)}</strong> <span class="badge blue">Lv.${esc(friend.level)}</span></div>
+            <span class="badge gray">${esc(friend.friendCode)}</span>
+          </div>
+          <div class="muted tiny" style="margin-top:4px">花园：生长中 ${esc(friend.garden?.growingCount ?? 0)} · 可收获 ${esc(friend.garden?.readyCount ?? 0)} · 获赞 ${esc(friend.likeCount ?? 0)}</div>
+          <div class="friend-plots">${plots}</div>
+          <div class="row between" style="margin-top:10px">
+            <div class="row">
+              <button class="primary-btn small-btn" data-action="water-friend" data-friend="${esc(friend.playerId)}" ${friend.canWater ? '' : 'disabled'}>${waterLabel}</button>
+              <button class="ghost-btn small-btn" data-action="like-friend" data-friend="${esc(friend.playerId)}" ${friend.canLike ? '' : 'disabled'}>${likeLabel}</button>
+            </div>
+            <button class="ghost-btn small-btn" data-action="remove-friend" data-friend="${esc(friend.playerId)}" data-name="${esc(friend.nickname)}">删除</button>
+          </div>
+          ${friend.canWater ? '' : `<div class="muted tiny" style="margin-top:6px">下次浇水：${esc(formatTime(friend.nextWaterAt))}</div>`}
+          ${friend.canLike ? '' : `<div class="muted tiny" style="margin-top:2px">下次点赞：${esc(formatTime(friend.nextLikeAt))}</div>`}
+        </div>`;
+      }).join('')
+    : '<div class="empty-state">还没有好友，输入好友码添加第一位花匠吧。</div>';
+
+  return `<div class="section-head"><div><h2>好友</h2><p>添加好友、访问对方花园、每天浇水加速花朵成长与点赞</p></div></div>
+    <div class="card subtle" style="margin-bottom:14px">
+      <div class="row between">
+        <div><strong>${esc(profile.nickname || '我')}</strong> <span class="badge blue">Lv.${esc(profile.level || 1)}</span><div class="muted tiny">我的好友码：<strong>${esc(profile.friendCode)}</strong></div></div>
+        <span class="badge green">共 ${esc(friends.length)} 位好友</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <input id="friend-code-input" type="text" placeholder="输入好友码，例如 BLM5VX34" maxlength="32" style="flex:1" />
+        <button class="primary-btn small-btn" data-action="send-friend-request">添加好友</button>
+      </div>
+      <div class="muted tiny" style="margin-top:6px">演示模式可用好友码 MIRA2026 体验添加好友。</div>
+    </div>
+    ${incoming.length ? `<div class="card" style="margin-bottom:14px"><h4 style="margin-bottom:10px">收到的好友请求</h4>${incomingHtml}</div>` : ''}
+    ${outgoing.length ? `<div class="card" style="margin-bottom:14px"><h4 style="margin-bottom:10px">发出的好友请求</h4>${outgoingHtml}</div>` : ''}
+    <div class="grid grid-2">${friendCards}</div>`;
+}
+
 function renderShop(view) {
   const cards = (view.shop.items || [])
     .map((item) => {
