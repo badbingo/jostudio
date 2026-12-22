@@ -160,6 +160,53 @@ function renderAchievements(view) {
     <div class="grid grid-3">${cards}</div>`;
 }
 
+function renderProgression(view) {
+  const data = view.progression || {};
+  const level = data.level || { level: 1, xpTotal: 0, xpInLevel: 0, xpToNext: 100, percent: 0 };
+  const summary = data.summary || { total: 0, claimed: 0, currentQuestKey: null };
+
+  const levelCard = `<div class="card subtle" style="margin-bottom:14px">
+    <div class="row between">
+      <div><h2 style="margin:0">Lv.${esc(level.level)}</h2><div class="muted tiny">累计经验 ${esc(level.xpTotal)} · 当前等级经验 ${esc(level.xpInLevel)}${level.xpToNext ? ` / ${esc(level.xpToNext)}` : '（已满级）'}</div></div>
+      <span class="badge gold">${esc(level.percent)}%</span>
+    </div>
+    <div class="progress" style="margin-top:10px"><div class="progress-fill" style="width:${Number(level.percent) || 0}%"></div></div>
+    <div class="muted tiny" style="margin-top:8px">主线已领取 ${esc(summary.claimed)} / ${esc(summary.total)} 个 · 按顺序完成主线任务获得经验与奖励</div>
+  </div>`;
+
+  const cards = (data.quests || [])
+    .map((quest) => {
+      const target = Number(quest.target) || 1;
+      const progress = Number(quest.progress) || 0;
+      const percent = Math.min(100, Math.round((progress / target) * 100));
+      const badge = quest.claimed
+        ? '<span class="badge green">已领取</span>'
+        : !quest.unlocked
+          ? '<span class="badge gray">未解锁</span>'
+          : quest.canClaim
+            ? '<span class="badge gold">可领取</span>'
+            : '<span class="badge blue">进行中</span>';
+      const button =
+        quest.unlocked && !quest.claimed && quest.canClaim
+          ? `<button class="primary-btn small-btn" data-action="claim-quest" data-key="${esc(quest.key)}">领取奖励</button>`
+          : '';
+      return `<div class="card ach-card${quest.claimed ? ' claimed' : ''}${quest.unlocked ? '' : ' locked'}">
+        <div class="row between"><strong>第 ${esc(quest.chapter)} 章 · ${esc(quest.title)}</strong>${badge}</div>
+        <div class="muted tiny">${esc(quest.description || '')}</div>
+        <div class="progress"><div class="progress-fill" style="width:${percent}%"></div></div>
+        <div class="ach-progress-row"><span>进度 ${esc(progress)} / ${esc(target)}</span><span>${
+          quest.claimed ? `领取于 ${esc(formatTime(quest.claimedAt))}` : `${percent}%`
+        }</span></div>
+        <div class="row between">${rewardChips(quest.rewards)}${button}</div>
+      </div>`;
+    })
+    .join('');
+
+  return `<div class="section-head"><div><h2>主线任务</h2><p>等级由累计经验决定，主线任务按章节顺序解锁</p></div></div>
+    ${levelCard}
+    <div class="grid grid-3">${cards}</div>`;
+}
+
 function renderShop(view) {
   const cards = (view.shop.items || [])
     .map((item) => {

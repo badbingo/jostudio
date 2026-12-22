@@ -46,6 +46,7 @@ const REASON_LABELS = {
   SHOP_PURCHASE: '商店购买',
   ORDER_REWARD: '订单奖励',
   ACHIEVEMENT_REWARD: '成就奖励',
+  QUEST_REWARD: '主线奖励',
 };
 
 const CURRENCY_LABELS = {
@@ -227,6 +228,32 @@ const ACHIEVEMENTS = [
   { key: 'codex_master', title: '图鉴大师', description: '图鉴中收录全部 7 种花。', conditionType: 'DISCOVER_FLOWERS', target: 7, rewardCoins: 500, rewardPetals: 20, rewardStardust: 5 },
 ];
 
+const QUESTS = [
+  { key: 'q_plant_first', title: '初入花园', description: '在花园播种第一朵花。', chapter: 1, conditionType: 'PLANT_COUNT', target: 1, rewardXp: 20, rewardCoins: 30, rewardPetals: 0, rewardStardust: 0 },
+  { key: 'q_harvest_first', title: '第一次收获', description: '收获一朵成熟的花。', chapter: 1, conditionType: 'HARVEST_COUNT', target: 1, rewardXp: 30, rewardCoins: 40, rewardPetals: 1, rewardStardust: 0 },
+  { key: 'q_shop_first', title: '逛逛商店', description: '在商店购买任意花朵。', chapter: 1, conditionType: 'SHOP_PURCHASE_COUNT', target: 1, rewardXp: 30, rewardCoins: 20, rewardPetals: 0, rewardStardust: 0 },
+  { key: 'q_breed_first', title: '初次杂交', description: '完成一次花朵杂交。', chapter: 2, conditionType: 'BREED_COUNT', target: 1, rewardXp: 60, rewardCoins: 80, rewardPetals: 2, rewardStardust: 0 },
+  { key: 'q_order_first', title: '第一份订单', description: '完成一个花艺订单。', chapter: 2, conditionType: 'COMPLETE_ORDERS', target: 1, rewardXp: 80, rewardCoins: 100, rewardPetals: 3, rewardStardust: 0 },
+  { key: 'q_discover_four', title: '图鉴收藏', description: '图鉴中收录 4 种花。', chapter: 2, conditionType: 'DISCOVER_FLOWERS', target: 4, rewardXp: 100, rewardCoins: 150, rewardPetals: 5, rewardStardust: 0 },
+  { key: 'q_harvest_ten', title: '熟练花匠', description: '累计收获 10 次花朵。', chapter: 3, conditionType: 'HARVEST_COUNT', target: 10, rewardXp: 150, rewardCoins: 200, rewardPetals: 8, rewardStardust: 1 },
+  { key: 'q_breed_three', title: '杂交进阶', description: '累计完成 3 次杂交。', chapter: 3, conditionType: 'BREED_COUNT', target: 3, rewardXp: 180, rewardCoins: 250, rewardPetals: 10, rewardStardust: 2 },
+  { key: 'q_order_three', title: '订单达人', description: '累计完成 3 个花艺订单。', chapter: 3, conditionType: 'COMPLETE_ORDERS', target: 3, rewardXp: 220, rewardCoins: 300, rewardPetals: 12, rewardStardust: 2 },
+  { key: 'q_codex_all', title: '图鉴大师', description: '图鉴中收录全部 7 种花。', chapter: 4, conditionType: 'DISCOVER_FLOWERS', target: 7, rewardXp: 300, rewardCoins: 500, rewardPetals: 20, rewardStardust: 5 },
+];
+
+function levelInfo(xpTotal) {
+  const total = Math.max(0, Number(xpTotal) || 0);
+  let level = 1;
+  let remaining = total;
+  while (level < 50 && remaining >= 100 * level) {
+    remaining -= 100 * level;
+    level += 1;
+  }
+  const xpToNext = level >= 50 ? 0 : 100 * level;
+  const percent = xpToNext === 0 ? 100 : Math.min(100, Math.round((remaining / xpToNext) * 100));
+  return { level, xpTotal: total, xpInLevel: remaining, xpToNext, percent };
+}
+
 const DEMO_KEY = 'bloomtopia-web-demo-v1';
 
 function uid() {
@@ -319,6 +346,7 @@ function formatTime(iso) {
 
 function rewardChips(rewards) {
   const parts = [];
+  if (Number(rewards?.xp) > 0) parts.push(`<span class="badge green">经验 ${esc(rewards.xp)}</span>`);
   if (Number(rewards?.coins) > 0) parts.push(`<span class="badge gold">金币 ${esc(rewards.coins)}</span>`);
   if (Number(rewards?.petals) > 0) parts.push(`<span class="badge pink">花瓣 ${esc(rewards.petals)}</span>`);
   if (Number(rewards?.stardust) > 0) parts.push(`<span class="badge blue">星尘 ${esc(rewards.stardust)}</span>`);

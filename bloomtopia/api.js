@@ -66,6 +66,7 @@ const apiAdapter = {
       garden,
       codex,
       achievements,
+      progression,
       shop,
       breeding,
       orders,
@@ -77,6 +78,7 @@ const apiAdapter = {
       this.request('GET', '/garden'),
       this.request('GET', '/codex'),
       this.request('GET', '/achievements'),
+      this.request('GET', '/progression'),
       this.request('GET', '/economy/shop'),
       this.request('GET', '/breeding'),
       this.request('GET', '/orders'),
@@ -100,6 +102,7 @@ const apiAdapter = {
       },
       codex,
       achievements,
+      progression,
       shop,
       breeding,
       orders: {
@@ -148,6 +151,14 @@ const apiAdapter = {
     await this.request(
       'POST',
       `/achievements/${encodeURIComponent(key)}/claim`,
+      {},
+    );
+  },
+
+  async claimQuest(key) {
+    await this.request(
+      'POST',
+      `/progression/quests/${encodeURIComponent(key)}/claim`,
       {},
     );
   },

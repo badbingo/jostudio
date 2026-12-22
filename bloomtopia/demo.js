@@ -47,6 +47,8 @@ function createDemoState() {
       earnedCoins: 0,
     },
     claimed: {},
+    xp: 0,
+    quests: {},
   };
   ensureDemoOrders(state);
   return state;
@@ -58,6 +60,8 @@ function loadDemoState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.wallet && Array.isArray(parsed.plots)) {
+        parsed.xp = Number.isFinite(parsed.xp) ? parsed.xp : 0;
+        parsed.quests = parsed.quests && typeof parsed.quests === 'object' ? parsed.quests : {};
         ensureDemoOrders(parsed);
         return parsed;
       }
@@ -312,12 +316,54 @@ function buildDemoView(state) {
     },
   };
 
+  const questsClaimed = state.quests || {};
+  const questList = QUESTS.map((quest, index) => {
+    const progress = demoProgress(state, quest.conditionType);
+    const claim = questsClaimed[quest.key];
+    const claimed = !!claim;
+    const previousClaimed = QUESTS.slice(0, index).every((prev) => !!questsClaimed[prev.key]);
+    const unlocked = claimed || previousClaimed;
+    const completed = progress >= quest.target;
+    return {
+      ...quest,
+      progress,
+      unlocked,
+      current: false,
+      claimed,
+      claimedAt: claim || null,
+      completed,
+      canClaim: unlocked && !claimed && completed,
+      rewards: {
+        xp: quest.rewardXp,
+        coins: quest.rewardCoins,
+        petals: quest.rewardPetals,
+        stardust: quest.rewardStardust,
+      },
+    };
+  });
+  let currentQuestKey = null;
+  const currentQuest = questList.find((item) => item.unlocked && !item.claimed);
+  if (currentQuest) {
+    currentQuest.current = true;
+    currentQuestKey = currentQuest.key;
+  }
+  const progression = {
+    level: levelInfo(state.xp || 0),
+    summary: {
+      total: questList.length,
+      claimed: questList.filter((item) => item.claimed).length,
+      currentQuestKey,
+    },
+    quests: questList,
+  };
+
   return {
     serverTime: iso,
     wallet: { ...state.wallet },
     garden,
     codex,
     achievements,
+    progression,
     shop,
     breeding,
     orders,
@@ -483,6 +529,32 @@ const demoActions = {
     }
     if (achievement.rewardStardust > 0) {
       demoState.ledger.push(makeLedger('stardust', achievement.rewardStardust, 'ACHIEVEMENT_REWARD', 'achievement', key));
+    }
+    saveDemoState(demoState);
+  },
+
+  claimQuest(key) {
+    const index = QUESTS.findIndex((item) => item.key === key);
+    if (index === -1) throw new Error('主线任务不存在');
+    const quest = QUESTS[index];
+    if (demoState.quests[key]) throw new Error('该主线奖励已领取');
+    const previousClaimed = QUESTS.slice(0, index).every((prev) => !!demoState.quests[prev.key]);
+    if (!previousClaimed) throw new Error('请先完成前一个主线任务');
+    const progress = demoProgress(demoState, quest.conditionType);
+    if (progress < quest.target) throw new Error('主线任务尚未完成');
+    demoState.quests[key] = new Date().toISOString();
+    demoState.xp = (demoState.xp || 0) + quest.rewardXp;
+    demoState.wallet.coins += quest.rewardCoins;
+    demoState.wallet.petals += quest.rewardPetals;
+    demoState.wallet.stardust += quest.rewardStardust;
+    if (quest.rewardCoins > 0) {
+      demoState.ledger.push(makeLedger('coins', quest.rewardCoins, 'QUEST_REWARD', 'quest', key));
+    }
+    if (quest.rewardPetals > 0) {
+      demoState.ledger.push(makeLedger('petals', quest.rewardPetals, 'QUEST_REWARD', 'quest', key));
+    }
+    if (quest.rewardStardust > 0) {
+      demoState.ledger.push(makeLedger('stardust', quest.rewardStardust, 'QUEST_REWARD', 'quest', key));
     }
     saveDemoState(demoState);
   },

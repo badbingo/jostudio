@@ -66,6 +66,7 @@ function renderContent() {
     garden: () => renderGarden(view, mode),
     codex: () => renderCodex(view),
     achievements: () => renderAchievements(view),
+    progression: () => renderProgression(view),
     shop: () => renderShop(view),
     breeding: () => renderBreeding(view),
     orders: () => renderOrders(view),
@@ -307,6 +308,15 @@ document.getElementById('content').addEventListener('click', async (event) => {
         if (mode === 'demo') demoActions.claimAchievement(key);
         else await apiAdapter.claimAchievement(key);
       }, '成就奖励已领取');
+      return;
+    }
+
+    if (action === 'claim-quest') {
+      const key = btn.dataset.key;
+      await runAction(async () => {
+        if (mode === 'demo') demoActions.claimQuest(key);
+        else await apiAdapter.claimQuest(key);
+      }, '主线奖励已领取');
     }
   } catch (err) {
     toast(err.message || '操作失败', true);
