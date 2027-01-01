@@ -863,6 +863,11 @@ html[lang="zh-CN"] .tags li { font-family: var(--sans); font-size: 11.5px; lette
   --p-visual: radial-gradient(110% 100% at 25% 10%, #eef4ed 0%, #d7e4d8 60%, #c1d3c4 100%);
   --p-phone: #185646;
 }
+.work-feature--bloom { margin-top: clamp(18px, 2.4vw, 28px); }
+.work-feature--bloom .work-feature-visual { background: radial-gradient(110% 100% at 25% 12%, #234d3e 0%, #133329 58%, #0b1f19 100%); }
+.work-feature--bloom .work-no { color: rgba(227, 199, 135, 0.35); }
+.work-feature--bloom .work-feature-phone { background: #0d211b; box-shadow: 0 26px 45px rgba(5, 18, 14, 0.55); }
+.work-feature--bloom .work-feature-art { border-color: #e3c787; }
 
 .project-visual {
   position: relative;

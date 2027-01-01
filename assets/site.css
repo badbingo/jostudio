@@ -374,6 +374,15 @@ p { text-wrap: pretty; }
 }
 .theme-aircnc .button-primary { box-shadow: 0 12px 30px rgba(23,107,86,.17); }
 .air-hero-photo { width: 100%; border-radius: 34px; border: 1px solid var(--rule); box-shadow: var(--shadow); transform: rotate(2deg); }
+.theme-bloom {
+  --bg: #0b1e18; --bg2: #102a22; --surface: rgba(255,255,255,.045); --surface-strong: #153329;
+  --ink: #f3eee1; --muted: #b3c6ba; --rule: rgba(227,199,135,.14);
+  --accent: #e3c787; --accent-2: #5cc99a; --on-accent: #14251e; --nav-bg: rgba(11,30,24,.86);
+  --shadow: 0 28px 75px rgba(0,0,0,.4);
+}
+.theme-bloom .hero-halo { background: radial-gradient(circle, rgba(227,199,135,.2), transparent 67%); }
+.theme-bloom .hero-ring { border-color: rgba(227,199,135,.2); }
+.theme-bloom .button-primary { box-shadow: 0 12px 30px rgba(227,199,135,.2); }
 
 @media (max-width: 1020px) {
   .nav-links { display: none; }
